@@ -1,0 +1,9 @@
++----------------------------+----------+------------+------------------------------------------+------------------------------------------------------------+
+| Timestamp                  | Level    | Logger     | Source                                   | Message                                                    |
++----------------------------+----------+------------+------------------------------------------+------------------------------------------------------------+
+| 2026-04-19 22:29:19 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-19 22:29:19 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=table@format.com password=structuredlogs |
+| 2026-04-19 22:29:19 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-19 23:32:59 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-19 23:32:59 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-19 23:32:59 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |

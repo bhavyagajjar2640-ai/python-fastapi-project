@@ -1,0 +1,33 @@
++----------------------------+----------+------------+------------------------------------------+------------------------------------------------------------+
+| Timestamp                  | Level    | Logger     | Source                                   | Message                                                    |
++----------------------------+----------+------------+------------------------------------------+------------------------------------------------------------+
+| 2026-04-21 22:52:47 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-21 22:52:47 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-21 22:52:47 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-21 22:55:52 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-21 22:55:52 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-21 22:55:52 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-21 23:00:10 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-21 23:00:10 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-21 23:00:10 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-21 23:00:11 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-21 23:00:11 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-21 23:00:11 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-21 23:05:27 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-21 23:05:27 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-21 23:05:27 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-21 23:09:57 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-21 23:09:57 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-21 23:09:57 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-21 23:09:57 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-21 23:09:57 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=17                |
+| 2026-04-21 23:09:57 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-21 23:10:00 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-21 23:10:00 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-21 23:10:00 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-21 23:12:26 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=1&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-21 23:12:26 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=1 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-21 23:12:26 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-21 23:12:36 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-21 23:12:36 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-21 23:12:36 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |

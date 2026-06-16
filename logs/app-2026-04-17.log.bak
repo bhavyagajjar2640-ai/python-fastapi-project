@@ -1,0 +1,13 @@
+2026-04-17 00:16:54 CST | INFO | app_logger | main:log_requests:26 | Incoming request | method=DELETE path=/categories/2 query= client=127.0.0.1
+2026-04-17 00:16:54 CST | WARNING | app_logger | exceptions:http_exception_handler:15 | HTTP exception raised: status=401 detail=Unauthorized
+2026-04-17 00:16:54 CST | INFO | app_logger | main:log_requests:34 | Completed request | method=DELETE path=/categories/2 status=401
+2026-04-17 05:16:41 CST | INFO | app_logger | main:log_requests:26 | Incoming request | method=POST path=/auth/login query= client=127.0.0.1
+2026-04-17 05:16:42 CST | INFO | app_logger | main:log_requests:34 | Completed request | method=POST path=/auth/login status=200
+2026-04-17 05:37:18 CST | INFO | app_logger | main:log_requests:26 | Incoming request | method=POST path=/auth/login query= client=127.0.0.1
+2026-04-17 05:37:18 CST | INFO | app_logger | main:log_requests:34 | Completed request | method=POST path=/auth/login status=200
+2026-04-17 05:44:27 CST | INFO | app_logger | main:log_requests:26 | Incoming request | method=POST path=/auth/login query= client=127.0.0.1
+2026-04-17 05:44:27 CST | INFO | app_logger | auth:login:11 | Login attempt | email=test@example.com password=mypassword123
+2026-04-17 05:44:27 CST | INFO | app_logger | main:log_requests:34 | Completed request | method=POST path=/auth/login status=200
+2026-04-17 05:49:13 CST | INFO | app_logger | main:log_requests:26 | Incoming request | method=POST path=/auth/login query= client=127.0.0.1
+2026-04-17 05:49:13 CST | INFO | app_logger | auth:login:11 | Login attempt | email=bhavya@gmail.com password=bhavya
+2026-04-17 05:49:13 CST | INFO | app_logger | main:log_requests:34 | Completed request | method=POST path=/auth/login status=200

@@ -1,0 +1,549 @@
++----------------------------+----------+------------+------------------------------------------+------------------------------------------------------------+
+| Timestamp                  | Level    | Logger     | Source                                   | Message                                                    |
++----------------------------+----------+------------+------------------------------------------+------------------------------------------------------------+
+| 2026-04-23 00:04:39 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=2&limit=10 client=127.0.0.1 |
+| 2026-04-23 00:04:39 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=2 limit=10 total=19                |
+| 2026-04-23 00:04:39 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 00:12:22 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 00:12:23 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 00:12:23 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 00:12:24 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 00:12:24 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 00:12:24 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 00:12:26 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 00:12:26 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 00:12:26 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 00:12:29 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=18&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 00:12:29 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=18 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 00:12:29 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 00:12:32 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=20&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 00:12:32 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=20 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 00:12:32 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 00:12:51 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 00:12:51 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 00:12:51 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 00:53:04 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=2&limit=10 client=127.0.0.1 |
+| 2026-04-23 00:53:04 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=2 limit=10 total=19                |
+| 2026-04-23 00:53:04 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 02:54:35 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 02:54:35 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.co password=bhavya      |
+| 2026-04-23 02:54:35 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 02:54:51 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 02:54:51 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 02:54:51 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 04:00:12 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:00:12 CST    | WARNING  | app_logger | exceptions:validation_exception_handler:33   | Validation failed: [{'type': 'model_attributes_type', 'loc': ('body',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': [{'event_type': 'PRODUCT_VIEW', 'timestamp': '2026-04-23T14:30:00Z', 'session_id': 'abc-123-xyz', 'metadata': {'product_id': 15, 'category_id': 3, 'source': 'home_page'}}, {'event_type': 'CATEGORY_CLICK', 'metadata': {'category_name': 'Books'}}]}] |
+| 2026-04-23 04:00:12 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=422 |
+| 2026-04-23 04:03:32 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:03:32 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 2 tracking events for async processing              |
+| 2026-04-23 04:03:32 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 04:03:32 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 2 tracking events successfully                       |
+| 2026-04-23 04:15:45 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/docs query= client=127.0.0.1 |
+| 2026-04-23 04:15:45 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/docs status=200       |
+| 2026-04-23 04:15:45 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/openapi.json query= client=127.0.0.1 |
+| 2026-04-23 04:15:45 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/openapi.json status=200 |
+| 2026-04-23 04:32:20 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 04:32:20 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=noel@gmail.com password=noel         |
+| 2026-04-23 04:32:20 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 04:32:20 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 04:32:21 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 04:32:21 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 04:32:30 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 04:32:30 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 04:32:30 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 04:32:41 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=1&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 04:32:41 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=1 search=None category_id=1 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 04:32:41 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 04:33:00 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:33:00 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 8 tracking events for async processing              |
+| 2026-04-23 04:33:00 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 04:33:00 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 8 tracking events successfully                       |
+| 2026-04-23 04:33:30 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:33:30 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 6 tracking events for async processing              |
+| 2026-04-23 04:33:30 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 04:33:30 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 6 tracking events successfully                       |
+| 2026-04-23 04:33:47 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/categories query=page=2&limit=10 client=127.0.0.1 |
+| 2026-04-23 04:33:47 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=2 limit=10 total=19                |
+| 2026-04-23 04:33:47 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 04:33:53 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=23&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 04:33:53 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=23 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 04:33:53 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 04:33:56 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=22&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 04:33:56 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=22 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 04:33:56 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 04:34:00 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:34:00 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 2 tracking events for async processing              |
+| 2026-04-23 04:34:00 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 04:34:00 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 2 tracking events successfully                       |
+| 2026-04-23 04:34:30 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:34:30 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 6 tracking events for async processing              |
+| 2026-04-23 04:34:30 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 04:34:30 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 6 tracking events successfully                       |
+| 2026-04-23 04:35:07 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 04:35:07 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 04:35:07 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 04:35:40 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=7&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 04:35:40 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=7 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 04:35:40 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 04:35:42 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 04:35:42 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=4 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 04:35:42 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 04:35:45 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:35:45 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 10 tracking events for async processing             |
+| 2026-04-23 04:35:45 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 04:35:45 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 10 tracking events successfully                      |
+| 2026-04-23 04:35:47 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=9&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 04:35:47 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=9 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 04:35:47 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 04:35:56 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:35:56 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 10 tracking events for async processing             |
+| 2026-04-23 04:35:56 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 04:35:56 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 10 tracking events successfully                      |
+| 2026-04-23 04:36:00 CST    | INFO     | app_logger | main:log_requests:28   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 04:36:00 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 2 tracking events for async processing              |
+| 2026-04-23 04:36:00 CST    | INFO     | app_logger | main:log_requests:36   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 04:36:00 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 2 tracking events successfully                       |
+| 2026-04-23 04:50:51 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 04:50:51 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 04:50:51 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 04:52:52 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 04:52:52 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-23 04:52:52 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/recommendations status=401 |
+| 2026-04-23 04:53:17 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 04:53:17 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 04:54:09 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 04:54:09 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 04:56:36 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/docs query= client=127.0.0.1 |
+| 2026-04-23 04:56:36 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/docs status=200       |
+| 2026-04-23 04:56:36 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/openapi.json query= client=127.0.0.1 |
+| 2026-04-23 04:56:36 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/openapi.json status=200 |
+| 2026-04-23 04:57:19 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 04:57:19 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-23 04:57:19 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/recommendations status=401 |
+| 2026-04-23 05:11:27 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 05:11:27 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=adesh@gmail.com password=adesh       |
+| 2026-04-23 05:11:27 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 05:11:27 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 05:11:27 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 05:11:27 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 05:11:27 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 05:11:27 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 05:11:31 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/categories query=page=2&limit=10 client=127.0.0.1 |
+| 2026-04-23 05:11:31 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=2 limit=10 total=19                |
+| 2026-04-23 05:11:31 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 05:11:35 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:35 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:35 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:11:39 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:39 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=4 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:39 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:11:40 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 05:11:40 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 10 tracking events for async processing             |
+| 2026-04-23 05:11:40 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 05:11:40 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 10 tracking events successfully                      |
+| 2026-04-23 05:11:42 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=7&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:42 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=7 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:42 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:11:44 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=8&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:44 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=8 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:44 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:11:47 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=9&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:47 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=9 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:47 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:11:50 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=13&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:50 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=13 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:50 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:11:53 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=23&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:53 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=23 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:53 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:11:56 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=22&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:56 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=22 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:56 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:11:58 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=21&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:11:58 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=21 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:11:58 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:12:00 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=20&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:12:00 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=20 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:12:00 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:12:02 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 05:12:02 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 10 tracking events for async processing             |
+| 2026-04-23 05:12:02 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 05:12:02 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 10 tracking events successfully                      |
+| 2026-04-23 05:12:02 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=19&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 05:12:02 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=19 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 05:12:02 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 05:12:31 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 05:12:31 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 05:12:31 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 05:12:32 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/categories query=page=2&limit=10 client=127.0.0.1 |
+| 2026-04-23 05:12:32 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=2 limit=10 total=19                |
+| 2026-04-23 05:12:32 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 05:12:35 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 05:12:35 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 5 tracking events for async processing              |
+| 2026-04-23 05:12:35 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 05:12:35 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 5 tracking events successfully                       |
+| 2026-04-23 05:13:52 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 05:13:52 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 05:13:52 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 05:13:59 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/categories query=page=2&limit=10 client=127.0.0.1 |
+| 2026-04-23 05:13:59 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=2 limit=10 total=19                |
+| 2026-04-23 05:13:59 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 05:14:05 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 05:14:05 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 6 tracking events for async processing              |
+| 2026-04-23 05:14:05 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 05:14:05 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 6 tracking events successfully                       |
+| 2026-04-23 05:14:46 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 05:14:46 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 05:14:46 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 05:14:53 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/categories query=page=2&limit=10 client=127.0.0.1 |
+| 2026-04-23 05:14:53 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=2 limit=10 total=19                |
+| 2026-04-23 05:14:53 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 05:15:06 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 05:15:06 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 05:15:06 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 05:15:06 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 05:15:06 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 05:15:35 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 05:15:35 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 05:15:35 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 05:15:35 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 05:16:05 CST    | INFO     | app_logger | main:log_requests:30   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 05:16:05 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 2 tracking events for async processing              |
+| 2026-04-23 05:16:05 CST    | INFO     | app_logger | main:log_requests:38   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 05:16:05 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 2 tracking events successfully                       |
+| 2026-04-23 05:26:09 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 05:26:09 CST    | ERROR    | app_logger | exceptions:sqlalchemy_exception_handler:45   | Database operation failed                                  |
+Traceback (most recent call last):
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 945, in do_execute
+    cursor.execute(statement, parameters)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/psycopg/cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.GroupingError: column "user_activity_logs.metadata_payload" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: SELECT user_activity_logs.metadata_payload ->> $1::TEXT AS c...
+               ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/analytics.py", line 44, in export_visualizations
+    data = AnalyticsService.get_visualization_data(db, start_date, end_date)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/services/analytics_service.py", line 73, in get_visualization_data
+    category_stats = base_query.filter(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/orm/query.py", line 2704, in all
+    return self._iter().all()  # type: ignore
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/orm/query.py", line 2858, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+    return self._execute_internal(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+    return meth(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/sql/elements.py", line 523, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1638, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1843, in _execute_context
+    return self._exec_single_context(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1983, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2352, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 945, in do_execute
+    cursor.execute(statement, parameters)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/psycopg/cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.GroupingError) column "user_activity_logs.metadata_payload" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: SELECT user_activity_logs.metadata_payload ->> $1::TEXT AS c...
+               ^
+[SQL: SELECT user_activity_logs.metadata_payload ->> %(metadata_payload_1)s::TEXT AS cat_str_id, count(user_activity_logs.id) AS clicks 
+FROM user_activity_logs 
+WHERE user_activity_logs.event_type = %(event_type_1)s::VARCHAR GROUP BY user_activity_logs.metadata_payload ->> %(metadata_payload_2)s::TEXT ORDER BY clicks DESC 
+ LIMIT %(param_1)s::INTEGER]
+[parameters: {'metadata_payload_1': 'category_id', 'event_type_1': 'CATEGORY_CLICK', 'metadata_payload_2': 'category_id', 'param_1': 5}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+| 2026-04-23 05:26:09 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=500 |
+| 2026-04-23 05:27:07 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 05:27:07 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 05:27:53 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query=event_type=CATEGORY_CLICK client=127.0.0.1 |
+| 2026-04-23 05:27:53 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:19:04 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 06:19:04 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=noel@gmail.com password=noel         |
+| 2026-04-23 06:19:04 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 06:19:04 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 06:19:04 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 06:19:05 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 06:19:05 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 06:19:05 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 06:19:08 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:19:08 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=403 detail=Access forbidden. Admin privileges required. |
+| 2026-04-23 06:19:08 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=403 |
+| 2026-04-23 06:19:16 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=2&limit=10 client=127.0.0.1 |
+| 2026-04-23 06:19:16 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=2 limit=10 total=19                |
+| 2026-04-23 06:19:16 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 06:19:23 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:19:23 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=403 detail=Access forbidden. Admin privileges required. |
+| 2026-04-23 06:19:23 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=403 |
+| 2026-04-23 06:19:35 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 06:19:35 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 06:19:35 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 06:19:35 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 06:19:38 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 06:19:38 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 06:19:38 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 06:19:38 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 06:19:38 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 06:19:40 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:19:40 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 06:20:05 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 06:20:05 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 06:20:05 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 06:20:05 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 06:20:24 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 06:20:24 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=priyaraj@gmail.com password=priyaraj |
+| 2026-04-23 06:20:24 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 06:20:24 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 06:20:24 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 06:25:21 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:25:21 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=403 detail=Access forbidden. Admin privileges required. |
+| 2026-04-23 06:25:21 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=403 |
+| 2026-04-23 06:25:24 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=7&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:24 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=7 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:24 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:26 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:26 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:26 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:31 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=23&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:31 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=23 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:31 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:33 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=21&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:33 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=21 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:33 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:34 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 06:25:34 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=22&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:34 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 10 tracking events for async processing             |
+| 2026-04-23 06:25:34 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 06:25:34 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=22 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:34 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:34 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 10 tracking events successfully                      |
+| 2026-04-23 06:25:36 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=19&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:36 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=19 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:36 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:38 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=18&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:38 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=18 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:38 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:39 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=17&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:39 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=17 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:39 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:40 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=16&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:40 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=16 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:40 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:42 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=11&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:42 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=11 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:42 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:44 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=12&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-23 06:25:44 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=12 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-23 06:25:44 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/products status=200   |
+| 2026-04-23 06:25:46 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 06:25:46 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 10 tracking events for async processing             |
+| 2026-04-23 06:25:46 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 06:25:46 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 10 tracking events successfully                      |
+| 2026-04-23 06:26:04 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 06:26:04 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 06:26:04 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 06:26:04 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 06:26:04 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 06:26:05 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 06:26:05 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 3 tracking events for async processing              |
+| 2026-04-23 06:26:05 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 06:26:05 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 3 tracking events successfully                       |
+| 2026-04-23 06:26:05 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:26:05 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 06:26:34 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:26:34 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:26:53 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:26:53 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:27:00 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:27:00 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:40:51 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:40:51 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 06:40:54 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:40:54 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:44:10 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 06:44:10 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 06:44:10 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 06:44:10 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 06:44:10 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 06:44:10 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 06:44:10 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 06:44:10 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 06:44:12 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:44:12 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 06:44:15 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:44:15 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:44:30 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:44:30 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:44:40 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 06:44:40 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 06:44:40 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 06:44:40 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 06:46:17 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:46:17 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 06:46:19 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:46:19 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:47:28 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 06:47:28 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 06:47:28 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 06:47:28 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 06:47:28 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 06:47:28 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 06:47:28 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 06:47:28 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 06:47:30 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:47:30 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 06:47:40 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:47:40 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:47:58 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 06:47:58 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 06:47:58 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 06:47:58 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 06:50:14 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 06:50:14 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 06:50:14 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 06:50:14 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 06:50:14 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 06:50:14 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 06:50:14 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 06:50:14 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 06:50:16 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:50:16 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 06:50:23 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 06:50:23 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 06:50:40 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:50:40 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 06:50:44 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 06:50:44 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 06:50:44 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 06:50:44 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 06:51:06 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 06:51:06 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 22:16:05 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 22:16:05 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 22:16:05 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 22:16:05 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 22:16:05 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 22:16:06 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 22:16:06 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 22:16:06 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 22:16:07 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 22:16:07 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 22:16:10 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 22:16:10 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 22:16:36 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 22:16:36 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 22:16:36 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 22:16:36 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 22:39:56 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 22:39:56 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 22:39:56 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 22:39:56 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 22:39:56 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 22:39:56 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 22:39:56 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 22:39:56 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 22:39:58 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 22:39:58 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 22:40:01 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 22:40:01 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 22:40:26 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 22:40:26 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 22:40:26 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 22:40:26 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 22:40:26 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 22:40:26 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 22:45:19 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 22:45:19 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 22:45:19 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 22:45:19 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 22:45:19 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 22:45:19 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 22:45:19 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 22:45:20 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 22:45:21 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 22:45:22 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 22:45:35 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 22:45:35 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 22:45:50 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 22:45:50 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 22:45:50 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 22:45:50 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 22:54:14 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 22:54:14 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 22:54:14 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 22:54:14 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 22:54:14 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 22:54:14 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 22:54:14 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 22:54:14 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 22:54:15 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 22:54:15 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 22:54:20 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 22:54:20 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 22:54:44 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 22:54:44 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 22:54:44 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 22:54:44 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 22:58:45 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 22:58:45 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 22:58:45 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 22:58:45 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 22:58:45 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 22:58:45 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 22:58:45 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 22:58:45 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 22:58:47 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 22:58:47 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 22:58:52 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 22:58:52 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 22:59:15 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 22:59:15 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 22:59:15 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 22:59:15 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |
+| 2026-04-23 23:03:06 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-23 23:03:06 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-23 23:03:06 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-23 23:03:06 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/recommendations query= client=127.0.0.1 |
+| 2026-04-23 23:03:06 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-23 23:03:06 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=19                |
+| 2026-04-23 23:03:06 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-23 23:03:06 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/recommendations status=200 |
+| 2026-04-23 23:03:09 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/visualizations query= client=127.0.0.1 |
+| 2026-04-23 23:03:09 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/visualizations status=200 |
+| 2026-04-23 23:03:12 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=GET path=/admin/analytics/export.csv query= client=127.0.0.1 |
+| 2026-04-23 23:03:12 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=GET path=/admin/analytics/export.csv status=200 |
+| 2026-04-23 23:03:36 CST    | INFO     | app_logger | main:log_requests:32   | Incoming request | method=POST path=/tracking/events query= client=127.0.0.1 |
+| 2026-04-23 23:03:36 CST    | INFO     | app_logger | tracking:log_events:24   | Queued 1 tracking events for async processing              |
+| 2026-04-23 23:03:36 CST    | INFO     | app_logger | main:log_requests:40   | Completed request | method=POST path=/tracking/events status=202 |
+| 2026-04-23 23:03:36 CST    | INFO     | app_logger | tracking_service:process_events:24   | Saved 1 tracking events successfully                       |

@@ -1,0 +1,753 @@
++----------------------------+----------+------------+------------------------------------------+------------------------------------------------------------+
+| Timestamp                  | Level    | Logger     | Source                                   | Message                                                    |
++----------------------------+----------+------------+------------------------------------------+------------------------------------------------------------+
+| 2026-04-20 00:40:33 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 00:40:33 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=noel@gmail.com password=noel         |
+| 2026-04-20 00:40:33 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 00:40:33 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 00:40:33 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 00:40:33 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 00:45:01 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 00:45:01 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=noel@gmail.com password=noel         |
+| 2026-04-20 00:45:01 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 00:45:01 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 00:45:01 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 00:45:01 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 00:45:31 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 00:45:31 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 00:45:31 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 00:45:49 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 00:45:49 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 00:45:49 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 00:55:54 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 00:55:54 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 00:55:54 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 00:56:02 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 00:56:02 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 00:56:02 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 00:58:14 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 00:58:14 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-20 00:58:14 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 00:58:14 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 00:58:14 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 00:58:14 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 00:59:12 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 00:59:12 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 00:59:12 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 01:00:26 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 01:00:26 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 01:00:26 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 01:00:33 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 01:00:34 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=17                |
+| 2026-04-20 01:00:34 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-20 01:00:38 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 01:00:38 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 01:00:38 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 01:02:23 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 01:02:23 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 01:02:23 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 01:16:23 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 01:16:23 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 01:16:23 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 01:18:50 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 01:18:50 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-20 01:18:50 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 01:18:50 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 01:18:50 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 01:18:50 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 01:21:49 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/docs query= client=127.0.0.1 |
+| 2026-04-20 01:21:49 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/docs status=200       |
+| 2026-04-20 01:21:49 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/openapi.json query= client=127.0.0.1 |
+| 2026-04-20 01:21:49 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/openapi.json status=200 |
+| 2026-04-20 01:22:01 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 01:22:01 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 01:22:01 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 01:24:46 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 01:24:46 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=17                |
+| 2026-04-20 01:24:46 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-20 02:34:38 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 02:34:38 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 02:34:38 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 02:34:38 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 02:34:38 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 02:34:38 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 02:34:39 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 02:34:39 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 02:34:39 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 02:34:39 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 02:34:39 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 02:34:39 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 02:34:39 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 02:34:39 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 02:34:39 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 02:34:40 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 02:34:40 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 02:34:40 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 02:34:40 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 02:34:40 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 02:34:40 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 02:36:36 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 02:36:36 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-20 02:36:36 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 02:36:37 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 02:36:37 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=17                |
+| 2026-04-20 02:36:37 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-20 05:58:22 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 05:58:23 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 05:58:23 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 05:58:29 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 05:58:29 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 05:58:29 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 06:37:22 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 06:37:22 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 06:37:22 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 06:37:23 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 06:37:23 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 06:37:23 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 06:37:27 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 06:37:27 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 06:37:27 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=401 |
+| 2026-04-20 06:38:12 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 06:38:12 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-20 06:38:12 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 06:38:12 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 06:38:12 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=17                |
+| 2026-04-20 06:38:12 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-20 06:38:34 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 06:38:34 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-20 06:38:34 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 06:54:15 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 06:54:15 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 06:54:15 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=401   |
+| 2026-04-20 06:55:20 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 06:55:20 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=string password=string               |
+| 2026-04-20 06:55:20 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 06:55:34 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 06:55:34 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=17                |
+| 2026-04-20 06:55:34 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-20 06:59:33 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 06:59:33 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=bhavya@gmail.com password=bhavya     |
+| 2026-04-20 06:59:33 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 06:59:33 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/categories query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 06:59:33 CST    | INFO     | app_logger | category_service:get_categories_paginated:69   | Fetched categories page=1 limit=10 total=17                |
+| 2026-04-20 06:59:33 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/categories status=200 |
+| 2026-04-20 06:59:35 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=1&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 06:59:35 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=1 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 06:59:35 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 06:59:38 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 06:59:38 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 06:59:38 CST    | ERROR    | app_logger | exceptions:global_exception_handler:57   | Unhandled application exception                            |
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+  |     recv_stream.close()
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+    |     recv_stream.close()
+    |   File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    |     self.gen.throw(type, value, traceback)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 178, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/main.py", line 33, in log_requests
+    |     response = await call_next(request)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 156, in call_next
+    |     raise app_exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 141, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 714, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 734, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    |     return await future
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    |     result = context.run(func, *args)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in get_products
+    |     items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in <listcomp>
+    |     items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/pydantic/main.py", line 703, in model_validate
+    |     return cls.__pydantic_validator__.validate_python(
+    | pydantic_core._pydantic_core.ValidationError: 1 validation error for ProductResponse
+    | category_name
+    |   Field required [type=missing, input_value=<app.models.product.Product object at 0x10ab26dc0>, input_type=Product]
+    |     For further information visit https://errors.pydantic.dev/2.11/v/missing
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+    recv_stream.close()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 178, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/main.py", line 33, in log_requests
+    response = await call_next(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 156, in call_next
+    raise app_exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 141, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in get_products
+    items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in <listcomp>
+    items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/pydantic/main.py", line 703, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ProductResponse
+category_name
+  Field required [type=missing, input_value=<app.models.product.Product object at 0x10ab26dc0>, input_type=Product]
+    For further information visit https://errors.pydantic.dev/2.11/v/missing
+| 2026-04-20 06:59:39 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 06:59:39 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 06:59:39 CST    | ERROR    | app_logger | exceptions:global_exception_handler:57   | Unhandled application exception                            |
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+  |     recv_stream.close()
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+    |     recv_stream.close()
+    |   File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    |     self.gen.throw(type, value, traceback)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 178, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/main.py", line 33, in log_requests
+    |     response = await call_next(request)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 156, in call_next
+    |     raise app_exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 141, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 714, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 734, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    |     return await future
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    |     result = context.run(func, *args)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in get_products
+    |     items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in <listcomp>
+    |     items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/pydantic/main.py", line 703, in model_validate
+    |     return cls.__pydantic_validator__.validate_python(
+    | pydantic_core._pydantic_core.ValidationError: 1 validation error for ProductResponse
+    | category_name
+    |   Field required [type=missing, input_value=<app.models.product.Product object at 0x10acb20a0>, input_type=Product]
+    |     For further information visit https://errors.pydantic.dev/2.11/v/missing
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+    recv_stream.close()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 178, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/main.py", line 33, in log_requests
+    response = await call_next(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 156, in call_next
+    raise app_exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 141, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in get_products
+    items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in <listcomp>
+    items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/pydantic/main.py", line 703, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ProductResponse
+category_name
+  Field required [type=missing, input_value=<app.models.product.Product object at 0x10acb20a0>, input_type=Product]
+    For further information visit https://errors.pydantic.dev/2.11/v/missing
+| 2026-04-20 07:01:00 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:01:00 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=11 search=None category_id=None min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:01:00 CST    | ERROR    | app_logger | exceptions:global_exception_handler:57   | Unhandled application exception                            |
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+  |     recv_stream.close()
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+    |     recv_stream.close()
+    |   File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    |     self.gen.throw(type, value, traceback)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 178, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/main.py", line 33, in log_requests
+    |     response = await call_next(request)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 156, in call_next
+    |     raise app_exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 141, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 714, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 734, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    |     return await future
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    |     result = context.run(func, *args)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in get_products
+    |     items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in <listcomp>
+    |     items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/pydantic/main.py", line 703, in model_validate
+    |     return cls.__pydantic_validator__.validate_python(
+    | pydantic_core._pydantic_core.ValidationError: 1 validation error for ProductResponse
+    | category_name
+    |   Field required [type=missing, input_value=<app.models.product.Product object at 0x10acca940>, input_type=Product]
+    |     For further information visit https://errors.pydantic.dev/2.11/v/missing
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+    recv_stream.close()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 178, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/main.py", line 33, in log_requests
+    response = await call_next(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 156, in call_next
+    raise app_exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 141, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in get_products
+    items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in <listcomp>
+    items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/pydantic/main.py", line 703, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ProductResponse
+category_name
+  Field required [type=missing, input_value=<app.models.product.Product object at 0x10acca940>, input_type=Product]
+    For further information visit https://errors.pydantic.dev/2.11/v/missing
+| 2026-04-20 07:01:42 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:01:42 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=11 search=None category_id=None min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:01:42 CST    | ERROR    | app_logger | exceptions:global_exception_handler:57   | Unhandled application exception                            |
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+  |     recv_stream.close()
+  |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  | exceptiongroup.ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+    |     recv_stream.close()
+    |   File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    |     self.gen.throw(type, value, traceback)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 178, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/main.py", line 33, in log_requests
+    |     response = await call_next(request)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 156, in call_next
+    |     raise app_exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 141, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 714, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 734, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    |     return await future
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    |     result = context.run(func, *args)
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in get_products
+    |     items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in <listcomp>
+    |     items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+    |   File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/pydantic/main.py", line 703, in model_validate
+    |     return cls.__pydantic_validator__.validate_python(
+    | pydantic_core._pydantic_core.ValidationError: 1 validation error for ProductResponse
+    | category_name
+    |   Field required [type=missing, input_value=<app.models.product.Product object at 0x10acd5730>, input_type=Product]
+    |     For further information visit https://errors.pydantic.dev/2.11/v/missing
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 181, in __call__
+    recv_stream.close()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 178, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/main.py", line 33, in log_requests
+    response = await call_next(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 156, in call_next
+    raise app_exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 141, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in get_products
+    items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/app/routers/products.py", line 56, in <listcomp>
+    items=[ProductResponse.model_validate(p).model_dump(exclude_none=True) for p in result[messages.KEY_ITEMS]],
+  File "/Users/bhavya/Documents/BhavyaWorkSpace/PythonProject/Assessment_FastAPI_Bhavya/.venv/lib/python3.9/site-packages/pydantic/main.py", line 703, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ProductResponse
+category_name
+  Field required [type=missing, input_value=<app.models.product.Product object at 0x10acd5730>, input_type=Product]
+    For further information visit https://errors.pydantic.dev/2.11/v/missing
+| 2026-04-20 07:04:53 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10 client=127.0.0.1 |
+| 2026-04-20 07:04:53 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 07:04:53 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=401   |
+| 2026-04-20 07:05:01 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=POST path=/auth/login query= client=127.0.0.1 |
+| 2026-04-20 07:05:01 CST    | INFO     | app_logger | auth:login:11   | Login attempt | email=test@example.com password=mypassword123 |
+| 2026-04-20 07:05:01 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=POST path=/auth/login status=200 |
+| 2026-04-20 07:05:07 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=2 client=127.0.0.1 |
+| 2026-04-20 07:05:07 CST    | WARNING  | app_logger | exceptions:http_exception_handler:15   | HTTP exception raised: status=401 detail=Unauthorized      |
+| 2026-04-20 07:05:07 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=401   |
+| 2026-04-20 07:05:26 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=2 client=127.0.0.1 |
+| 2026-04-20 07:05:26 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=2 total=11 search=None category_id=None min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:05:26 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:05:56 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:05:56 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=11 search=None category_id=None min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:05:56 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:06:27 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:06:27 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:06:27 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:06:34 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:06:34 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:06:34 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:06:37 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:06:37 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:06:37 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:06:38 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=7&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:06:38 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=7 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:06:38 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:06:40 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=8&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:06:40 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=8 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:06:40 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:06:44 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=12&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:06:44 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=12 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:06:44 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:07:53 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=9&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:07:53 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=9 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:07:53 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:08:04 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=11&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:08:04 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=11 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:08:04 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:08:13 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=13&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:08:13 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=13 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:08:13 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:08:18 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=14&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:08:18 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=0 search=None category_id=14 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:08:18 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:10:19 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:10:19 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:10:19 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:10:37 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:10:37 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:10:37 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:48 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:48 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:48 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:48 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:48 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:49 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:50 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:50 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:50 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:53 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=2&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:53 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=6 search=None category_id=2 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:53 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:58 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:59 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:59 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:59 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
+| 2026-04-20 07:14:59 CST    | INFO     | app_logger | main:log_requests:26   | Incoming request | method=GET path=/products query=page=1&limit=10&category_id=3&sort_by=created_at&order=desc client=127.0.0.1 |
+| 2026-04-20 07:14:59 CST    | INFO     | app_logger | product_service:get_products:78   | Fetched products page=1 limit=10 total=5 search=None category_id=3 min_price=None max_price=None sort_by=created_at order=desc |
+| 2026-04-20 07:14:59 CST    | INFO     | app_logger | main:log_requests:34   | Completed request | method=GET path=/products status=200   |
