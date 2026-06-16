@@ -1,6 +1,16 @@
-.env
-.venv/
-.venv_py39/
+# Python
 __pycache__/
 *.pyc
 
+# Virtual Env
+.venv/
+venv/
+
+# IDE
+.idea/
+
+# Logs
+logs/
+
+# Mac
+.DS_Store
